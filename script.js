@@ -23,19 +23,11 @@
   setTheme(storage.get('mm-theme', 'dark'));
   themeToggle.addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(next); storage.set('mm-theme', next); });
 
-  // Profile photo can be replaced from the page and is kept on this device.
+  // Load a shared portrait file when it is included with the site. The bundled placeholder stays visible until then.
   const profileImage = $('#profileImage');
-  const profileUpload = $('#profileUpload');
-  const savedProfile = storage.get('mm-profile', null);
-  if (savedProfile) profileImage.src = savedProfile;
-  $('#editProfile').addEventListener('click', () => profileUpload.click());
-  profileUpload.addEventListener('change', () => {
-    const file = profileUpload.files[0]; if (!file) return;
-    if (file.size > 3 * 1024 * 1024) { showToast('Please choose a profile image under 3 MB.'); profileUpload.value = ''; return; }
-    const reader = new FileReader();
-    reader.onload = () => { if (storage.set('mm-profile', reader.result)) { profileImage.src = reader.result; profileImage.alt = 'Matlhogonolo Mametse profile portrait'; showToast('Profile image updated on this device.'); } };
-    reader.readAsDataURL(file);
-  });
+  const sharedPortrait = new Image();
+  sharedPortrait.onload = () => { profileImage.src = 'profile.jpg'; };
+  sharedPortrait.src = 'profile.jpg';
 
   // Project cards and their image previews are editable, with local browser storage.
   const dialog = $('#projectDialog');
