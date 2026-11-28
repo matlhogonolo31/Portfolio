@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Replaceable profile portrait placeholder</title>
+  <desc id="desc">Stylized initial M on a soft sage and charcoal background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#273225"/><stop offset="1" stop-color="#11160f"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#c1f36d" stop-opacity=".21"/><stop offset="1" stop-color="#c1f36d" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d8ecc5" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="600" height="700" fill="url(#bg)"/><rect width="600" height="700" fill="url(#grid)"/>
+  <circle cx="300" cy="302" r="260" fill="url(#glow)"/>
+  <circle cx="300" cy="287" r="121" fill="#202a1d" stroke="#546546" stroke-width="2"/>
+  <text x="300" y="323" text-anchor="middle" fill="#c1f36d" font-family="Arial,sans-serif" font-size="114" font-weight="700">M.</text>
+  <path d="M84 501H516" stroke="#c1f36d" stroke-opacity=".5"/>
+  <text x="300" y="551" text-anchor="middle" fill="#edf0e8" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">YOUR PHOTO HERE</text>
+  <text x="300" y="584" text-anchor="middle" fill="#9aa394" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">CLICK “EDIT” TO REPLACE</text>
+</svg>
